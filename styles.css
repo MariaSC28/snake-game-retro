@@ -1,0 +1,183 @@
+/* Fondo con cielo nocturno negro-rosado y tipografía Tiny5 Duo */
+body {
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at bottom, #2b0b20 0%, #0e050c 100%);
+    color: #ffb3d9;
+    font-family: "Tiny5 Duo", sans-serif;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Contenedor de las estrellas detrás del juego */
+.stars-container {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stars {
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 100%;
+    height: 200%;
+}
+
+/* Capa 1: estrellas pequeñas y más rápidas */
+.stars-layer1 {
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff0f8 100%, transparent),
+        radial-gradient(1.5px 1.5px at 25% 40%, #ff4da6 100%, transparent),
+        radial-gradient(1px 1px at 45% 15%, #ffb3d9 100%, transparent),
+        radial-gradient(2px 2px at 60% 70%, #fff0f8 100%, transparent),
+        radial-gradient(1px 1px at 75% 30%, #ff4da6 100%, transparent),
+        radial-gradient(1.5px 1.5px at 90% 80%, #ffb3d9 100%, transparent),
+        radial-gradient(1px 1px at 35% 85%, #fff0f8 100%, transparent),
+        radial-gradient(1.5px 1.5px at 80% 10%, #ff4da6 100%, transparent);
+    background-size: 300px 300px;
+    animation: moveStars 40s linear infinite;
+    opacity: 0.75;
+}
+
+/* Capa 2: estrellas medianas con movimiento más lento */
+.stars-layer2 {
+    background-image:
+        radial-gradient(2px 2px at 15% 15%, #fff0f8 100%, transparent),
+        radial-gradient(2px 2px at 50% 60%, #ffb3d9 100%, transparent),
+        radial-gradient(2.5px 2.5px at 85% 35%, #ff4da6 100%, transparent),
+        radial-gradient(2px 2px at 30% 75%, #fff0f8 100%, transparent),
+        radial-gradient(2px 2px at 70% 20%, #ffb3d9 100%, transparent);
+    background-size: 400px 400px;
+    animation: moveStars 70s linear infinite;
+    opacity: 0.6;
+}
+
+/* Capa 3: destellos grandes de fondo */
+.stars-layer3 {
+    background-image:
+        radial-gradient(2.5px 2.5px at 20% 50%, #ffb3d9 100%, transparent),
+        radial-gradient(3px 3px at 70% 65%, #fff0f8 100%, transparent),
+        radial-gradient(2.5px 2.5px at 40% 10%, #ff4da6 100%, transparent);
+    background-size: 500px 500px;
+    animation: moveStars 110s linear infinite;
+    opacity: 0.45;
+}
+
+@keyframes moveStars {
+    from {
+        transform: translateY(0);
+    }
+    to {
+        transform: translateY(50%);
+    }
+}
+
+/* Esto le da tanto a la info como al tablero un ancho máximo y los coloca sobre las estrellas */
+#board, .boardInfo, #gameOver {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 500px;
+    box-sizing: border-box;
+}
+
+/*
+display: grid;: Activa CSS Grid en ese contenedor para organizar sus elementos hijos en filas y columnas.
+grid-template-columns: repeat(10, 1fr);: Crea 10 columnas del mismo ancho.
+1fr (fractional unit) reparte el espacio disponible en partes iguales.
+
+Sin ese CSS, los cuadraditos se ponen uno debajo de otro o apelotonados como les dé la gana.
+display: grid; = "Haz una cuadrícula".
+grid-template-columns: repeat(10, 1fr); = "Pon 10 columnas y reparte el ancho en 10 trozos iguales".
+*/
+#board {
+    display: grid;
+    grid-template-columns: repeat(10, 1fr);
+    background-color: rgba(14, 5, 12, 0.72);
+    border: 2px solid #ff4da6;
+    border-radius: 8px;
+    box-shadow: 0 0 18px rgba(255, 77, 166, 0.35), inset 0 0 12px rgba(255, 77, 166, 0.15);
+    overflow: hidden;
+}
+
+/* Los botones a veces ignoran la fuente del body según el navegador o el estilo base */
+#start, .boardInfo {
+    font-family: "Tiny5 Duo", sans-serif;
+    font-size: 25px;
+}
+
+/* Le damos display: none porque aún no terminó el juego; al acabar se muestra desde JS */
+#gameOver {
+    display: none;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 32px;
+    color: #fff0f8;
+    text-shadow: 0 0 10px #ff4da6;
+}
+
+/*
+display: flex;: Activa Flexbox y pone los elementos hijos uno al lado del otro en una fila.
+justify-content: space-between;: Empuja el primer elemento contra el borde izquierdo y el último contra el borde derecho, repartiendo el hueco en medio.
+margin-top: 10px;: Añade 10px de separación arriba para que no quede pegado al tablero (#board).
+*/
+.boardInfo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+    color: #ffb3d9;
+}
+
+#start {
+    background-color: #ff4da6;
+    border: none;
+    border-radius: 6px;
+    padding: 4px 16px;
+    color: #0e050c;
+    cursor: pointer;
+    box-shadow: 0 0 12px rgba(255, 77, 166, 0.5);
+}
+
+#start:hover {
+    background-color: #ffb3d9;
+}
+
+/* Para que se muestre el total en el costado */
+#scoreBoard {
+    display: inline-flex;
+    color: #fff0f8;
+}
+
+/* Para que sean cuadrados */
+.square {
+    aspect-ratio: 1;
+}
+
+/* Estilos para cada tipo de cuadrado */
+.emptySquare {
+    background-color: rgba(255, 77, 255, 0.12);
+    border: 1px solid rgba(255, 77, 166, 0.08);
+    box-sizing: border-box;
+}
+
+.snakeSquare {
+    background-color: #ffb3d9;
+    box-shadow: 0 0 8px rgba(255, 179, 217, 0.75);
+    border-radius: 3px;
+}
+
+.foodSquare {
+    background-color: deeppink;
+    box-shadow: 0 0 10px #ff4da6, 0 0 4px #fff0f8;
+    border-radius: 50%;
+}
